@@ -2,13 +2,13 @@ manifestVersion: 1
 id: muffnman-homeboard
 category: productivity
 name: Homeboard
-version: "0.4.0"
+version: "0.4.1"
 tagline: Personal project board (projects and tasks)
 description: >-
   Single-user, self-hosted project board for Marty's homelab. Projects contain tasks.
   FastAPI + SQLite. Data lives in this app's data folder.
 releaseNotes: >-
-  CYM IT Projects layout: filter bar with chips and counters, project-grouped list with drag-to-reorder and sort options, board with six statuses, Projects view, message banner, dark/light theme. CYM statuses and priorities (existing tasks are migrated). Settings page with ten integrations; Gmail & Calendar can connect accounts and test them.
+  Fixes the Settings page going blank after testing a Google account, and the Test button getting stuck.
 developer: Muffnman
 website: https://github.com/Muffnman/homeboard
 dependencies: []
