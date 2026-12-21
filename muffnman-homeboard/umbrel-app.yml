@@ -2,13 +2,13 @@ manifestVersion: 1
 id: muffnman-homeboard
 category: productivity
 name: Homeboard
-version: "0.1.0"
+version: "0.1.1"
 tagline: Personal project board (projects and tasks)
 description: >-
   Single-user, self-hosted project board for Marty's homelab. Projects contain tasks.
   FastAPI + SQLite. Data lives in this app's data folder.
 releaseNotes: >-
-  Initial scaffold: API for projects and tasks, placeholder home page.
+  Fixes the data folder permissions on a fresh install (the container now prepares /data itself), and pins the image to a version tag.
 developer: Muffnman
 website: https://github.com/Muffnman/homeboard
 dependencies: []
