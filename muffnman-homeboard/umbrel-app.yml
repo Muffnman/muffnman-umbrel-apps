@@ -2,13 +2,13 @@ manifestVersion: 1
 id: muffnman-homeboard
 category: productivity
 name: Homeboard
-version: "0.7.0"
+version: "0.8.0"
 tagline: Personal project board (projects and tasks)
 description: >-
   Single-user, self-hosted project board for Marty's homelab. Projects contain tasks.
   FastAPI + SQLite. Data lives in this app's data folder.
 releaseNotes: >-
-  New Health tab: internet/WAN failover, UniFi devices, clients and homelab checks every 5 minutes. Show only.
+  Home Assistant on the Health tab: offline devices, low batteries, pending updates and repairs.
 developer: Muffnman
 website: https://github.com/Muffnman/homeboard
 dependencies: []
