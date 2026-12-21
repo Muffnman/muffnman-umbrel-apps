@@ -1,0 +1,17 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: muffnman-homeboard_web_1
+      APP_PORT: 8000
+
+  web:
+    image: ghcr.io/muffnman/homeboard:latest
+    user: "1000:1000"
+    restart: on-failure
+    stop_grace_period: 30s
+    volumes:
+      - ${APP_DATA_ROOT}/data:/data
+    environment:
+      HOMEBOARD_DB: /data/homeboard.db
