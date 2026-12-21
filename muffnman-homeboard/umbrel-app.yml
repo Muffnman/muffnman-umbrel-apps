@@ -2,13 +2,13 @@ manifestVersion: 1
 id: muffnman-homeboard
 category: productivity
 name: Homeboard
-version: "0.4.1"
+version: "0.5.0"
 tagline: Personal project board (projects and tasks)
 description: >-
   Single-user, self-hosted project board for Marty's homelab. Projects contain tasks.
   FastAPI + SQLite. Data lives in this app's data folder.
 releaseNotes: >-
-  Fixes the Settings page going blank after testing a Google account, and the Test button getting stuck.
+  New Agenda tab: events from your connected Google calendars for the next 14 days, synced every 15 minutes, with Make task. Light theme is now the default.
 developer: Muffnman
 website: https://github.com/Muffnman/homeboard
 dependencies: []
