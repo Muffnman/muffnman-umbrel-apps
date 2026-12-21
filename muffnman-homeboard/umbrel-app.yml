@@ -2,19 +2,20 @@ manifestVersion: 1
 id: muffnman-homeboard
 category: productivity
 name: Homeboard
-version: "0.1.1"
+version: "0.2.0"
 tagline: Personal project board (projects and tasks)
 description: >-
   Single-user, self-hosted project board for Marty's homelab. Projects contain tasks.
   FastAPI + SQLite. Data lives in this app's data folder.
 releaseNotes: >-
-  Fixes the data folder permissions on a fresh install (the container now prepares /data itself), and pins the image to a version tag.
+  Board UI: list view (filters Open / Overdue / Due this week / Done / All, sortable columns, search, priority filter) and kanban board (drag cards to change status). Projects sidebar with create, edit, archive and delete. Jitbit-based color theme. App icon.
 developer: Muffnman
 website: https://github.com/Muffnman/homeboard
 dependencies: []
 repo: https://github.com/Muffnman/homeboard
 support: https://github.com/Muffnman/homeboard/issues
 port: 8650
+icon: https://raw.githubusercontent.com/Muffnman/muffnman-umbrel-apps/main/muffnman-homeboard/icon.svg
 gallery: []
 path: ""
 defaultUsername: ""
