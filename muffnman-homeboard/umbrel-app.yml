@@ -2,13 +2,13 @@ manifestVersion: 1
 id: muffnman-homeboard
 category: productivity
 name: Homeboard
-version: "0.6.0"
+version: "0.7.0"
 tagline: Personal project board (projects and tasks)
 description: >-
   Single-user, self-hosted project board for Marty's homelab. Projects contain tasks.
   FastAPI + SQLite. Data lives in this app's data folder.
 releaseNotes: >-
-  Gmail parsing: the local Qwen model on MartyPC reads new Inbox mail and suggests tasks on the Agenda tab for you to add or dismiss. Email never goes to a cloud model.
+  New Health tab: internet/WAN failover, UniFi devices, clients and homelab checks every 5 minutes. Show only.
 developer: Muffnman
 website: https://github.com/Muffnman/homeboard
 dependencies: []
