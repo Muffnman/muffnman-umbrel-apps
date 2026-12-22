@@ -2,7 +2,7 @@ manifestVersion: 1
 id: muffnman-homeboard
 category: productivity
 name: Homeboard
-version: "0.16.0"
+version: "0.17.0"
 tagline: Personal project board (projects and tasks)
 description: |-
   Single-user, self-hosted project board for Marty's homelab. FastAPI + SQLite; all data stays in this app's data folder.
@@ -16,6 +16,7 @@ description: |-
   • Security: read-only Google access, write-only secrets, read-only API token, cross-site request check, pinned UniFi certificate, owner-only data files.
 
   Version history (newest first)
+  0.17.0 (2026-12-22) Host CPU and memory: Umbrel CPU % (from /proc/stat between polls) and memory % (standard Linux: 1 - MemAvailable/MemTotal), plus Unraid CPU % and memory % from the Unraid API metrics query using the existing read-only key. All four go to InfluxDB (umbrel and unraid measurements, fields cpu_pct and mem_pct). No new Health alerts.
   0.16.0 (2026-12-22) NanoKVM Pro removed from default homelab checks. New UniFi setting 'Track bandwidth' (default Unraidi7VM | 192.168.1.109): online state, live rx/tx rate and byte totals per tracked LAN client go to InfluxDB (unifi_client), plus Unraid VM running state (unraid_vm). A tracked client dropping off the network shows as a Health problem.
   0.15.0 (2026-12-22) More UniFi history for the Grafana dashboard: WAN throughput, internet uptime, gateway CPU/memory/temperature, Wi-Fi vs wired clients, disconnected APs, average client experience, and per-device clients/experience/temperature. Same View Only account; nothing new is accessed.
   0.14.1 (2026-12-22) Unraid disks get descriptive labels (slot, model, size, last 4 of serial, e.g. 'disk1 · WD80EFZX · 8 TB · …HARY'), read hourly with the same read-only key; used on the Health tab, in problem messages and as the 'label' tag in InfluxDB for Grafana.
@@ -35,7 +36,7 @@ description: |-
   0.2.0 (2026-12-21) Board UI: list and kanban views, projects sidebar.
   0.1.1 (2026-12-21) First release: FastAPI + SQLite app with a private data folder.
 releaseNotes: >-
-  Unraidi7VM up/down and bandwidth tracking; NanoKVM Pro no longer checked.
+  Adds Umbrel and Unraid CPU and memory usage to the history sent to InfluxDB for Grafana.
 developer: Muffnman
 website: https://github.com/Muffnman/homeboard
 dependencies: []
