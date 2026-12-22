@@ -2,13 +2,13 @@ manifestVersion: 1
 id: muffnman-homeboard
 category: productivity
 name: Homeboard
-version: "0.9.0"
+version: "0.10.0"
 tagline: Personal project board (projects and tasks)
 description: >-
   Single-user, self-hosted project board for Marty's homelab. Projects contain tasks.
   FastAPI + SQLite. Data lives in this app's data folder.
 releaseNotes: >-
-  Discord digest and alerts by webhook, and an API token so Hermes can manage the board from Discord.
+  Security fixes from the audit, plus Ignore for calendar events and Pending/Dismissed email suggestions with Undo and Restore.
 developer: Muffnman
 website: https://github.com/Muffnman/homeboard
 dependencies: []
