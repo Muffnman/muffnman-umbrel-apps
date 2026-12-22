@@ -2,13 +2,13 @@ manifestVersion: 1
 id: muffnman-homeboard
 category: productivity
 name: Homeboard
-version: "0.11.0"
+version: "0.11.1"
 tagline: Personal project board (projects and tasks)
 description: >-
   Single-user, self-hosted project board for Marty's homelab. Projects contain tasks.
   FastAPI + SQLite. Data lives in this app's data folder.
 releaseNotes: >-
-  Security: data folder owner-only; Discord email alerts show a count only; the Hermes token is read-only; unread mail dropped after 7 days; browser changes must come from the Homeboard page; UniFi console certificate pinned (Re-pin in Settings).
+  Fix: email parsing now picks up Inbox mail that is not in Promotions, Social, Updates, Forums or Purchases (the old Primary search found nothing).
 developer: Muffnman
 website: https://github.com/Muffnman/homeboard
 dependencies: []
