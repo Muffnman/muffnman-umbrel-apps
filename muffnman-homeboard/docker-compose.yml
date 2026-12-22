@@ -7,7 +7,7 @@ services:
       APP_PORT: 8000
 
   web:
-    image: ghcr.io/muffnman/homeboard:0.14.1
+    image: ghcr.io/muffnman/homeboard:0.15.0
     restart: on-failure
     stop_grace_period: 30s
     volumes:
