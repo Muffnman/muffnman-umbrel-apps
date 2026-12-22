@@ -2,7 +2,7 @@ manifestVersion: 1
 id: muffnman-homeboard
 category: productivity
 name: Homeboard
-version: "0.13.0"
+version: "0.14.0"
 tagline: Personal project board (projects and tasks)
 description: |-
   Single-user, self-hosted project board for Marty's homelab. FastAPI + SQLite; all data stays in this app's data folder.
@@ -16,6 +16,7 @@ description: |-
   • Security: read-only Google access, write-only secrets, read-only API token, cross-site request check, pinned UniFi certificate, owner-only data files.
 
   Version history (newest first)
+  0.14.0 (2026-12-22) History: after every 5-minute health check Homeboard pushes the readings (Unraid, UniFi, homelab checks, Home Assistant, Umbrel) to InfluxDB 2 (app influxdb2, container influxdb2_app_1:8086, org homelab, bucket homeboard, 1-year retention) with a write-only token; Grafana (app grafana, port 3030) charts them with a read-only token. InfluxDB and Grafana get no access to Unraid, UniFi or Home Assistant.
   0.13.0 (2026-12-22) Unraid server health on the Health tab: read-only Unraid API key (write-only in Settings, never shown to the Hermes token), certificate pinned (key never sent if the fingerprint changes), array/parity/disks/pools/Docker/VMs/alerts every 5 min, per-drive SMART hourly
   0.12.0 (2026-12-22) Project colors (automatic or picked); status list shows each option in its own color
   0.11.1 (2026-12-22) Email parsing reads Inbox mail outside Gmail categories; the old Primary search found nothing.
@@ -31,7 +32,7 @@ description: |-
   0.2.0 (2026-12-21) Board UI: list and kanban views, projects sidebar.
   0.1.1 (2026-12-21) First release: FastAPI + SQLite app with a private data folder.
 releaseNotes: >-
-  New: Unraid section on the Health tab (array, parity, disk temps and errors, pools, Docker, VMs, Unraid alerts; SMART hourly). Add the read-only API key under Settings > Unraid server health and switch it on.
+  New: History (InfluxDB) integration. Homeboard sends each 5-minute health reading to InfluxDB 2 for Grafana charts. Add a write-only InfluxDB token under Settings > History (InfluxDB) and switch it on.
 developer: Muffnman
 website: https://github.com/Muffnman/homeboard
 dependencies: []
