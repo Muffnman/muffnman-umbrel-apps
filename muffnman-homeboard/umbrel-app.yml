@@ -2,13 +2,13 @@ manifestVersion: 1
 id: muffnman-homeboard
 category: productivity
 name: Homeboard
-version: "0.11.1"
+version: "0.12.0"
 tagline: Personal project board (projects and tasks)
 description: |-
   Single-user, self-hosted project board for Marty's homelab. FastAPI + SQLite; all data stays in this app's data folder.
 
   Features
-  • Board: projects with tasks; list, board (kanban) and project-card views; filters, quick chips (overdue, due soon, needs verification), counters, drag-to-reorder, sorting; light and dark themes.
+  • Board: projects with tasks; list, board (kanban) and project-card views; filters, quick chips (overdue, due soon, needs verification), counters, drag-to-reorder, sorting; a color per project (automatic or picked); light and dark themes.
   • Agenda: Google Calendar events from all connected accounts (next 14 days, synced every 15 minutes); make a linked task from an event; ignore one occurrence or a whole series, with undo and an Ignored list.
   • Email suggestions: the local Qwen model on MartyPC reads new Inbox mail (skipping Promotions, Social, Updates, Forums and Purchases) and suggests tasks to add or dismiss. Email is never sent to a cloud model.
   • Health: UniFi network (internet, WAN failover, devices, clients, reserved devices offline), Home Assistant (offline devices, low batteries, updates, repairs), homelab reachability checks, Umbrel disk and load. Show only.
@@ -16,6 +16,7 @@ description: |-
   • Security: read-only Google access, write-only secrets, read-only API token, cross-site request check, pinned UniFi certificate, owner-only data files.
 
   Version history (newest first)
+  0.12.0 (2026-12-22) Project colors (automatic or picked); status list shows each option in its own color
   0.11.1 (2026-12-22) Email parsing reads Inbox mail outside Gmail categories; the old Primary search found nothing.
   0.11.0 (2026-12-22) Security fixes 4-9: private data folder, count-only email alerts, read-only API token, mail retention, CSRF check, UniFi certificate pinning.
   0.10.0 (2026-12-22) Security fixes 1-3: input validation and escaping, deploy keys out of Hermes, email endpoints browser-only. Agenda ignore/dismiss with undo and archive.
@@ -29,7 +30,7 @@ description: |-
   0.2.0 (2026-12-21) Board UI: list and kanban views, projects sidebar.
   0.1.1 (2026-12-21) First release: FastAPI + SQLite app with a private data folder.
 releaseNotes: >-
-  Fix: email parsing now picks up Inbox mail that is not in Promotions, Social, Updates, Forums or Purchases (the old Primary search found nothing).
+  New: every project has a color (automatic, or pick one in Edit project) shown in List, Board and Projects. Fix: the status list showed every option in the current status color.
 developer: Muffnman
 website: https://github.com/Muffnman/homeboard
 dependencies: []
