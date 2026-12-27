@@ -2,7 +2,7 @@ manifestVersion: 1
 id: muffnman-homeboard
 category: productivity
 name: Homeboard
-version: "0.17.1"
+version: "0.18.0"
 tagline: Personal project board (projects and tasks)
 description: |-
   Single-user, self-hosted project board for Marty's homelab. FastAPI + SQLite; all data stays in this app's data folder.
@@ -16,6 +16,7 @@ description: |-
   • Security: read-only Google access, write-only secrets, read-only API token, cross-site request check, pinned UniFi certificate, owner-only data files.
 
   Version history (newest first)
+  0.18.0 (2026-12-27) Gmail parsing uses Qwen4 on Strata (MartyPC) with a write-only API key; MartyPC homelab check now checks Strata
   0.17.1 (2026-12-27) Mobile portrait layout: view switcher, header, Health cards, forms, Kanban and tables fit phone screens
   0.17.0 (2026-12-22) Host CPU and memory: Umbrel CPU % (from /proc/stat between polls) and memory % (standard Linux: 1 - MemAvailable/MemTotal), plus Unraid CPU % and memory % from the Unraid API metrics query using the existing read-only key. All four go to InfluxDB (umbrel and unraid measurements, fields cpu_pct and mem_pct). No new Health alerts.
   0.16.0 (2026-12-22) NanoKVM Pro removed from default homelab checks. New UniFi setting 'Track bandwidth' (default Unraidi7VM | 192.168.1.109): online state, live rx/tx rate and byte totals per tracked LAN client go to InfluxDB (unifi_client), plus Unraid VM running state (unraid_vm). A tracked client dropping off the network shows as a Health problem.
@@ -37,7 +38,7 @@ description: |-
   0.2.0 (2026-12-21) Board UI: list and kanban views, projects sidebar.
   0.1.1 (2026-12-21) First release: FastAPI + SQLite app with a private data folder.
 releaseNotes: >-
-  Mobile portrait layout: view switcher, header, Health cards, forms, Kanban and tables fit phone screens
+  Gmail parsing now uses the Qwen4 model served by Strata on MartyPC (OpenAI-compatible API) with its API key saved write-only in Settings, instead of MartyPC's Ollama. The MartyPC homelab check now checks Strata.
 developer: Muffnman
 website: https://github.com/Muffnman/homeboard
 dependencies: []
