@@ -24,6 +24,12 @@ SSH_OPTS="-o IdentitiesOnly=yes -o UserKnownHostsFile=$B/.ssh/known_hosts -o Str
 export GIT_SSH_COMMAND="ssh -i $B/.ssh/homeboard_deploy $SSH_OPTS"
 
 mkdir -p "$PUBLIC" "$INBOX/processed"
+
+# Give up on dead GitHub connections instead of hanging (release.sh sets its own
+# ssh command, but ssh still reads the user's config file for these options).
+mkdir -p "$HOME/.ssh"
+printf 'Host github.com\n  ConnectTimeout 20\n  ServerAliveInterval 15\n  ServerAliveCountMax 4\n' > "$HOME/.ssh/config"
+chmod 600 "$HOME/.ssh/config"
 log() { echo "$(date '+%Y-%m-%d %H:%M:%S') $*" >> "$LOG"; }
 
 # Only one run at a time.
@@ -118,9 +124,12 @@ export_snapshot() { # read-only copy of main for Hermes to clone from
 
 run_release() { # $1=version; returns release.sh's exit code, output to log
   local out rc
-  out=$(bash "$CODE/scripts/release.sh" "$1" "$SUMMARY" "$SUMMARY" 2>&1); rc=$?
+  out=$(timeout 1800 bash "$CODE/scripts/release.sh" "$1" "$SUMMARY" "$SUMMARY" 2>&1); rc=$?
+  [ $rc -eq 124 ] && out="$out
+release timed out after 30 minutes"
   echo "$out" >> "$LOG"
-  LAST_LINE=$(echo "$out" | tail -n1)
+  LAST_LINE=$(echo "$out" | grep -iE 'fatal|error|reset|timed out|not ready|denied|refused' | tail -n1)
+  [ -n "$LAST_LINE" ] || LAST_LINE=$(echo "$out" | tail -n1)
   return $rc
 }
 
