@@ -1,0 +1,36 @@
+manifestVersion: 1
+id: muffnman-homeboard-gatekeeper
+category: developer
+name: Homeboard Gatekeeper
+version: "0.1.0"
+tagline: Checks Hermes's Homeboard patches and releases the safe ones
+description: |-
+  Every 10 minutes, Gatekeeper picks up a patch Hermes left in Downloads/homeboard-inbox, runs automatic safety checks, and releases it with Homeboard's release script if every check passes. Nothing new runs on Homeboard until you click Update on it in umbrelOS.
+
+  Checks
+  • The patch was made on the current version of Homeboard
+  • It only changes files under app/static/ (layout, styling, page text)
+  • No new web addresses, external scripts, eval, cookie access, keys, tokens or passwords
+  • It applies cleanly and changes at most 300 lines
+
+  Results are posted to #homeboard on Discord and listed on this app's status page. Every patch folder ends up in Downloads/homeboard-inbox/processed with a result.json saying what happened and why.
+
+  Gatekeeper also keeps a read-only snapshot of Homeboard's main branch in the inbox (main.bundle), which Hermes clones from, so Hermes needs no GitHub key.
+
+  Version history (newest first)
+  0.1.0 (2026-12-22) First version.
+releaseNotes: >-
+  First version.
+developer: Muffnman
+website: https://github.com/Muffnman/muffnman-umbrel-apps
+dependencies: []
+repo: https://github.com/Muffnman/muffnman-umbrel-apps
+support: https://github.com/Muffnman/muffnman-umbrel-apps/issues
+port: 8651
+icon: https://raw.githubusercontent.com/Muffnman/muffnman-umbrel-apps/main/muffnman-homeboard-gatekeeper/icon.svg
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+submitter: Muffnman
+submission: https://github.com/Muffnman/muffnman-umbrel-apps

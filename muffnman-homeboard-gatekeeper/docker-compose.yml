@@ -1,0 +1,42 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: muffnman-homeboard-gatekeeper_web_1
+      APP_PORT: 8000
+
+  # Status page only: serves one HTML file, read-only, no keys.
+  web:
+    image: python:3.13-alpine
+    restart: on-failure
+    user: "1000:1000"
+    command: ["python3", "-m", "http.server", "8000", "--directory", "/public"]
+    volumes:
+      - ${APP_DATA_ROOT}/data/public:/public:ro
+
+  # Runs the checks and releases every 10 minutes as user umbrel (1000).
+  # Has the write keys (in homeboard-dev); Hermes's container never does.
+  worker:
+    image: python:3.13-alpine
+    restart: on-failure
+    stop_grace_period: 30s
+    environment:
+      HOME: /state/home
+      HOMEBOARD_DEV: /home/umbrel/homeboard-dev
+      INBOX: /inbox
+      STATE: /state
+    command:
+      - sh
+      - -c
+      - >-
+        apk add --no-cache bash git openssh-client curl su-exec >/dev/null &&
+        mkdir -p /state/home /state/public &&
+        chown -R 1000:1000 /state &&
+        exec su-exec 1000:1000 sh -c 'while true; do bash /app/gatekeeper.sh; sleep 600; done'
+    volumes:
+      - ${APP_DATA_ROOT}/gatekeeper.sh:/app/gatekeeper.sh:ro
+      - ${APP_DATA_ROOT}/data:/state
+      - /home/umbrel/homeboard-dev:/home/umbrel/homeboard-dev
+      - /home/umbrel/umbrel/home/Downloads/homeboard-inbox:/inbox
+      - /home/umbrel/umbrel/app-data/hermes-agent/data/hermes/knowledge:/home/umbrel/umbrel/app-data/hermes-agent/data/hermes/knowledge
