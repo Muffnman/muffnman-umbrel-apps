@@ -31,6 +31,7 @@ services:
       - -c
       - >-
         apk add --no-cache bash git openssh-client curl su-exec >/dev/null &&
+        (getent passwd 1000 >/dev/null || { addgroup -g 1000 gatekeeper; adduser -D -H -u 1000 -G gatekeeper -h /state/home gatekeeper; }) &&
         mkdir -p /state/home /state/public &&
         chown -R 1000:1000 /state &&
         exec su-exec 1000:1000 sh -c 'while true; do bash /app/gatekeeper.sh; sleep 600; done'
