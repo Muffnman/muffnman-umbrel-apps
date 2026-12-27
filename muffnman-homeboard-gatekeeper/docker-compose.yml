@@ -35,7 +35,7 @@ services:
         chown -R 1000:1000 /state &&
         exec su-exec 1000:1000 sh -c 'while true; do bash /app/gatekeeper.sh; sleep 600; done'
     volumes:
-      - ${APP_DATA_ROOT}/gatekeeper.sh:/app/gatekeeper.sh:ro
+      - /home/umbrel/umbrel/app-data/muffnman-homeboard-gatekeeper/gatekeeper.sh:/app/gatekeeper.sh:ro
       - ${APP_DATA_ROOT}/data:/state
       - /home/umbrel/homeboard-dev:/home/umbrel/homeboard-dev
       - /home/umbrel/umbrel/home/Downloads/homeboard-inbox:/inbox
